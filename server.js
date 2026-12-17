@@ -13,28 +13,19 @@ const app = express();
 // ---------- CORS ----------
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
     credentials: true,
-  })
+  }),
 );
 
-// ---------- Middleware 
+// ---------- Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-// ---------- Routes 
+// ---------- Routes
 app.use(router);
-// ---------- Database 
-const startServer = async () => {
-  try {
-    await dbConfig();
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exitCode = 1;
-  }
-};
+// ---------- Database
 
-startServer();
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});

@@ -4,7 +4,7 @@ const { generateOTP, isValidEmail } = require("../../helpers/utils");
 
 // -----------signUp Controler
 const signup = async (req, res) => {
-  const { fullname, email, password, role } = req.body;
+  const { fullname, email, password,  } = req.body;
   try {
     if (!fullname) return res.status(400).send("Fullname is required");
     if (!email) return res.status(400).send("Email is required");
@@ -14,9 +14,7 @@ const signup = async (req, res) => {
         .status(400)
         .send("Password is required and must be at least 6 characters long");
 
-    if (!role || !["student", "teacher"].includes(role)) {
-      return res.status(400).send("Role must be student or teacher");
-    }
+  
     const normalizedEmail = email.trim().toLowerCase();
 
     // --------existing user
